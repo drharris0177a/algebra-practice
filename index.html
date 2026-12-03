@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebra I Practice Challenge</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    max-width:800px;
+    margin:40px auto;
+    padding:20px;
+    background:#f5f5f5;
+}
+.container{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+h1{
+    color:#1e3a8a;
+}
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#1d4ed8;
+}
+input,select{
+    padding:10px;
+    width:100%;
+    margin:10px 0;
+}
+#feedback{
+    font-weight:bold;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Algebra I Practice Challenge</h1>
+
+<label>Difficulty Level:</label>
+
+<select id="level">
+    <option>Easy</option>
+    <option>Medium</option>
+    <option>Hard</option>
+</select>
+
+<button onclick="startQuiz()">Start Quiz</button>
+
+<hr>
+
+<h2 id="questionNumber"></h2>
+<h3 id="problem"></h3>
+
+<input type="number" id="answer" placeholder="Enter Your Answer">
+
+<button onclick="checkAnswer()">Submit</button>
+
+<div id="feedback"></div>
+
+<h3>Score: <span id="score">0</span>/10</h3>
+
+<div id="finalResult"></div>
+
+</div>
+
+<script>
+
+let currentAnswer = 0;
+let score = 0;
+let question = 1;
+
+function random(num){
+    return Math.floor(Math.random()*num)+1;
+}
+
+function startQuiz(){
+
+    score = 0;
+    question = 1;
+
+    document.getElementById("score").innerHTML = score;
+    document.getElementById("finalResult").innerHTML = "";
+
+    generateQuestion();
+}
+
+function generateQuestion(){
+
+    document.getElementById("questionNumber").innerHTML =
+        "Question " + question + " of 10";
+
+    let level =
+        document.getElementById("level").value;
+
+    let text="";
+
+    if(level==="Easy"){
+
+        let x=random(12);
+        let a=random(8);
+
+        text=`Solve: ${a}x = ${a*x}`;
+        currentAnswer=x;
+    }
+
+    else if(level==="Medium"){
+
+        let x=random(10);
+        let a=random(8)+1;
+        let b=random(10);
+
+        text=`Solve: ${a}x + ${b} = ${a*x+b}`;
+        currentAnswer=x;
+    }
+
+    else{
+
+        let x=random(10);
+        let a=random(5)+1;
+        let b=random(6);
+
+        text=`Solve: ${a}(x + ${b}) = ${a*(x+b)}`;
+        currentAnswer=x;
+    }
+
+    document.getElementById("problem").innerHTML = text;
+}
+
+function checkAnswer(){
+
+    let studentAnswer =
+        Number(document.getElementById("answer").value);
+
+    if(studentAnswer===currentAnswer){
+
+        score++;
+
+        document.getElementById("feedback").innerHTML =
+            "✅ Correct!";
+    }
+    else{
+
+        document.getElementById("feedback").innerHTML =
+            "❌ Correct Answer: " + currentAnswer;
+    }
+
+    document.getElementById("score").innerHTML = score;
+
+    if(question===10){
+
+        document.getElementById("finalResult").innerHTML =
+            "<h2>Quiz Complete!</h2><h3>Final Score: "
+            + score +
+            "/10 (" +
+            (score*10) +
+            "%)</h3>";
+
+        return;
+    }
+
+    question++;
+
+    document.getElementById("answer").value="";
+
+    generateQuestion();
+}
+
+</script>
+
+</body>
+</html>
